@@ -1,0 +1,173 @@
+:root {
+  --base: #e8e6e1;
+  --ink: #23221f;
+  --pad: clamp(20px, 3.15vw, 64px);
+  color: var(--ink);
+  background: var(--base);
+  font: 14px/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+* { box-sizing: border-box }
+body,h1 { margin: 0 }
+main {
+  height: 100dvh;
+  overflow: hidden;
+  position: relative;
+  background:
+    radial-gradient(ellipse at 42% 33%, #f8f7f3aa, transparent 66%),
+    linear-gradient(175deg, #dedbd4 0%, #efeee9 59%, #d7d4ce 100%);
+}
+#studio { width: 100%; height: 100%; display: block; cursor: grab; outline: none; touch-action: none }
+#studio:active { cursor: grabbing }
+header,footer {
+  display: flex;
+  position: absolute;
+  align-items: center;
+  justify-content: space-between;
+  left: var(--pad);
+  right: var(--pad);
+  pointer-events: none;
+}
+header { top: max(env(safe-area-inset-top), clamp(20px, 4.2vh, 60px)) }
+footer { bottom: max(env(safe-area-inset-bottom), clamp(24px, 5vh, 68px)) }
+h1 { display: flex; align-items: center; gap: 10px; font: 400 36px/.95 "Times New Roman",serif; letter-spacing: -1.7px }
+.logo { width: 43px; height: 43px }
+button {
+  background: transparent;
+  cursor: pointer;
+  position: relative;
+  color: inherit;
+  font: inherit;
+  font-weight: 500;
+  border: none;
+  border-radius: 100px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: color .18s, background-color .18s, transform .18s;
+}
+button svg { width: 21px; height: 21px; pointer-events: none }
+button svg:not([fill]) { fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round }
+button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px }
+button:active { transform: scale(.93) }
+.tools,.bar,.coats,.gaits { pointer-events: auto; display: flex; align-items: center }
+.tools { gap: 10px }
+.tools button {
+  width: 44px;
+  height: 44px;
+  background-color: #ffffff47;
+  box-shadow: inset 0 0 0 1px #322b211d;
+}
+.bar {
+  background: #fffefaad;
+  border: 1px solid #ffffff95;
+  box-shadow: 0 4px 14px #3b342809, 0 1px 3px #3b342808;
+  border-radius: 100px;
+  padding: 6px;
+  backdrop-filter: blur(18px);
+}
+.motion { position: absolute; left: 50%; transform: translateX(-50%); bottom: 0 }
+.divider { width: 1px; height: 21px; background: #15140f24; margin: 0 9px 0 6px }
+.gaits { gap: 2px }
+.gaits button { width: auto; padding: 0 20px; letter-spacing: -.2px }
+.zoom { padding: 2px }
+.zoom button { height: 42px; width: 42px }
+.zoom svg { width: 19px }
+#scale { width: 52px; font-size: 13px; font-variant-numeric: tabular-nums }
+#playback { margin-left: 2px }
+.coats { gap: 15px; padding-left: 4px }
+.coats button {
+  width: 32px;
+  height: 32px;
+  box-shadow: inset 0 1px 2px #4e291321, inset 0 0 1px #00000047, 0 1px 2px #20190915;
+  background: radial-gradient(circle at 34% 20%, var(--light), var(--mid) 47%, var(--dark) 94%);
+}
+.coats button:nth-child(1) { --light:#ad704d; --mid:#773c24; --dark:#3e1e11 }
+.coats button:nth-child(2) { --light:#e19b61; --mid:#bd5e29; --dark:#7f3415 }
+.coats button:nth-child(3) { --light:#515151; --mid:#302e2e; --dark:#0d0c0b }
+.coats button:nth-child(4) { --light:#fff; --mid:#dbd9d4; --dark:#a7a5a1 }
+.coats button:before {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+  border: 1.5px solid transparent;
+  transition: border-color .2s;
+}
+.coats button[aria-pressed=true]:before { border-color: var(--ink) }
+#status { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); color: #68645e; text-align: center }
+@media(hover: hover) {
+  .bar button:hover { background-color: #100e0810 }
+  .tools button:hover { background-color: #fffffff0 }
+  .coats button:hover { transform: translateY(-2px) }
+  [data-tip]:after {
+    position: absolute;
+    content: attr(data-tip);
+    left: 50%;
+    bottom: calc(100% + 13px);
+    transform: translateX(-50%) translateY(3px);
+    background: var(--ink);
+    color: white;
+    padding: 7px 10px;
+    font: 500 12px/1.2 -apple-system, sans-serif;
+    border-radius: 7px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity .16s, transform .16s;
+    white-space: nowrap;
+  }
+  .tools [data-tip]:after { bottom: auto; top: calc(100% + 10px) }
+  .tools button:last-child:after { left: 30% }
+  [data-tip]:hover:after { opacity: 1; transform: translateX(-50%); transition-delay: .35s }
+}
+.tools button[aria-pressed=true],.gaits button[aria-pressed=true] { color: white; background-color: var(--ink) }
+@media(max-width: 900px) {
+  .gaits button { padding: 0 14px }
+  .coats { gap: 12px }
+  .coats button { width: 28px; height: 28px }
+}
+@media(max-width: 750px) and (orientation: portrait) {
+  .motion { bottom: 68px }
+  .gaits button { padding: 0 clamp(10px,3.8vw,20px) }
+  h1 { font-size: 30px; gap: 6px }
+  .logo { width: 36px; height: 36px }
+  .tools button { width: 38px; height: 38px }
+  .tools { gap: 7px }
+  .zoom button { width: 34px; height: 36px }
+  #scale { width: 44px }
+}
+@media(max-width: 750px) and (orientation: landscape), (max-height: 500px) {
+  footer { bottom: 12px }
+  header { top: 12px }
+  .bar { padding: 3px }
+  .gaits button { padding: 0 10px; font-size: 12px }
+  .bar button { height: 32px }
+  .coats { gap: 9px }
+  .coats button { width: 21px; height: 21px }
+  .coats button:before { inset: -4px }
+  .zoom button { width: 30px }
+  #scale { width: 38px; font-size: 11px }
+  .tools button { width: 36px; height: 36px }
+  h1 { font-size: 28px }
+  .logo { width: 32px; height: 32px }
+}
+/* A distraction-free view for hosts that disable native full screen. */
+.immersive h1,.immersive footer,.immersive #spin,.immersive #reset { visibility: hidden }
+@media(max-width: 550px) and (orientation: landscape) {
+  :root { --pad: 12px }
+  .gaits button { padding: 0 7px; font-size: 11px }
+  .divider { margin: 0 4px }
+  #playback { margin: 0; width: 28px }
+  .coats { gap: 7px }
+  .coats button { width: 17px; height: 17px }
+  .zoom button { width: 25px }
+}
+.brand { display: flex; flex-direction: column; align-items: flex-start; gap: 10px }
+.back-link { pointer-events: auto; color: inherit; font-size: 12px; font-weight: 600; text-decoration: none }
+.back-link:hover { text-decoration: underline }
+.back-link:focus-visible { outline: 2px solid currentColor; outline-offset: 3px }

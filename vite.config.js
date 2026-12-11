@@ -24,6 +24,7 @@ export default defineConfig({
         '4neonxhigh': resolve(import.meta.dirname, '4neonxhigh/index.html'),
         '4carbonhigh': resolve(import.meta.dirname, '4carbonhigh/index.html'),
         '52mythosmax': resolve(import.meta.dirname, '52mythosmax/index.html'),
+        '63astramax': resolve(import.meta.dirname, '63astramax/index.html'),
       },
     },
   },
