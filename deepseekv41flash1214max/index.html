@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>deepseekv41flash1214max · Equus</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231c1712'/%3E%3Cpath d='M18 46c2-13 8-20 17-22l3-11 5 10 7 3-4 6-6-1c1 5-1 10-6 15z' fill='%23d8b992'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --ink: #f0e8da;
+      --muted: #b8a993;
+      --line: rgba(255, 245, 230, 0.14);
+      --glass: rgba(22, 19, 15, 0.58);
+      --accent: #e3cfb2;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      height: 100%;
+      overflow: hidden;
+      background: #17140f;
+      color: var(--ink);
+      font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    #stage {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+    }
+    .vignette {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 50% 46%, transparent 42%, rgba(8, 6, 4, 0.30) 100%),
+        linear-gradient(to top, rgba(10, 8, 5, 0.32), transparent 30%);
+      z-index: 1;
+    }
+    .top {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 3;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      padding: 26px 32px;
+      pointer-events: none;
+    }
+    .brand { text-shadow: 0 2px 24px rgba(0,0,0,0.45); }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 14px;
+      color: #e6d8c3;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+      pointer-events: auto;
+    }
+    .back-link:hover { text-decoration: underline; }
+    .back-link:focus-visible { outline: 2px solid #e6d8c3; outline-offset: 4px; border-radius: 4px; }
+    .eyebrow {
+      font-size: 9px;
+      letter-spacing: 0.30em;
+      text-transform: uppercase;
+      color: #d0c0a8;
+      margin-bottom: 8px;
+    }
+    h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(34px, 5.4vw, 64px);
+      font-weight: 400;
+      line-height: 0.9;
+      letter-spacing: 0.07em;
+    }
+    .latin {
+      margin-top: 9px;
+      font-family: Georgia, serif;
+      font-style: italic;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      color: #b9a88e;
+    }
+    .top-actions { pointer-events: auto; display: flex; gap: 10px; }
+    .ghost {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: rgba(20, 17, 13, 0.38);
+      color: var(--ink);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 999px;
+      padding: 9px 14px;
+      font: inherit;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      transition: background 180ms ease, border-color 180ms ease;
+    }
+    .ghost:hover { background: rgba(40, 34, 27, 0.6); border-color: rgba(255,245,230,0.26); }
+    .ghost span { color: var(--muted); margin-left: 5px; }
+    .ghost.on span { color: #f0d9b8; }
+    .hint {
+      position: fixed;
+      z-index: 3;
+      left: 34px;
+      bottom: 108px;
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(230, 218, 201, 0.62);
+      pointer-events: none;
+      transition: opacity 600ms ease;
+    }
+    .panel {
+      position: fixed;
+      z-index: 4;
+      left: 50%;
+      bottom: 26px;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 13px 18px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: var(--glass);
+      backdrop-filter: blur(22px) saturate(1.1);
+      -webkit-backdrop-filter: blur(22px) saturate(1.1);
+      box-shadow: 0 18px 50px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.05);
+      max-width: calc(100vw - 32px);
+    }
+    .group { display: flex; flex-direction: column; gap: 8px; }
+    .label, .tempo label {
+      font-size: 8.5px;
+      letter-spacing: 0.20em;
+      text-transform: uppercase;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .tempo label { display: flex; justify-content: space-between; gap: 14px; }
+    .tempo output { color: #e7d7bf; letter-spacing: 0.05em; }
+    .seg { display: flex; gap: 3px; padding: 3px; border-radius: 10px; background: rgba(255,255,255,0.045); }
+    .seg button {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: #c6b8a4;
+      border-radius: 7px;
+      padding: 7px 12px;
+      font: inherit;
+      font-size: 11px;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      transition: background 160ms ease, color 160ms ease, transform 160ms ease;
+    }
+    .seg button:hover { color: #f3e8d7; background: rgba(255,255,255,0.06); }
+    .seg button.active { background: var(--accent); color: #241d16; box-shadow: 0 2px 10px rgba(0,0,0,0.25); }
+    .seg button:active { transform: scale(0.97); }
+    .sep { width: 1px; align-self: stretch; background: var(--line); margin: 1px 0; }
+    .tempo { width: 124px; }
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 18px;
+      background: transparent;
+      margin: 0;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 3px;
+      border-radius: 3px;
+      background: rgba(255,255,255,0.16);
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      margin-top: -4.5px;
+      background: var(--accent);
+      border: 0;
+      box-shadow: 0 1px 5px rgba(0,0,0,0.4);
+    }
+    input[type="range"]::-moz-range-track { height: 3px; border-radius: 3px; background: rgba(255,255,255,0.16); }
+    input[type="range"]::-moz-range-thumb { width: 12px; height: 12px; border: 0; border-radius: 50%; background: var(--accent); }
+    .swatches { display: flex; gap: 9px; align-items: center; height: 18px; }
+    .swatch {
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      padding: 2px;
+      border-radius: 50%;
+      border: 1px solid transparent;
+      background: transparent;
+      cursor: pointer;
+      transition: border-color 160ms ease, transform 160ms ease;
+    }
+    .swatch span { display: block; width: 100%; height: 100%; border-radius: 50%; background: var(--swatch); box-shadow: inset 0 1px 2px rgba(255,255,255,0.35), 0 1px 4px rgba(0,0,0,0.4); }
+    .swatch:hover { transform: translateY(-1px); }
+    .swatch.active { border-color: var(--accent); }
+    .loading {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: grid;
+      place-items: center;
+      background: #16130f;
+      transition: opacity 900ms cubic-bezier(.4,0,.2,1), visibility 900ms;
+    }
+    .loading.hidden { opacity: 0; visibility: hidden; }
+    .loading-inner { width: min(320px, 70vw); text-align: center; }
+    .loading .mark {
+      font-family: Georgia, serif;
+      font-size: 46px;
+      letter-spacing: 0.14em;
+      color: #e9ddca;
+      margin-bottom: 12px;
+    }
+    .loading .sub {
+      font-size: 9px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: #9f8f7a;
+      margin-bottom: 26px;
+    }
+    .bar { height: 1px; background: rgba(255,255,255,0.12); overflow: hidden; }
+    .bar i { display: block; height: 100%; width: 40%; background: #d8c2a2; animation: sweep 1.6s ease-in-out infinite; }
+    @keyframes sweep {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(350%); }
+    }
+    .footer-note {
+      position: fixed;
+      z-index: 3;
+      right: 34px;
+      bottom: 108px;
+      font-size: 9px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(230, 218, 201, 0.45);
+      pointer-events: none;
+    }
+    @media (max-width: 820px) {
+      .top { padding: 18px; }
+      .panel { gap: 12px; padding: 11px 13px; bottom: 14px; border-radius: 15px; }
+      .seg button { padding: 6px 8px; font-size: 10px; }
+      .tempo { width: 92px; }
+      .hint, .footer-note { display: none; }
+      .latin { display: none; }
+      .top-actions .ghost { padding: 8px 11px; }
+    }
+    @media (max-width: 560px) {
+      .panel { flex-wrap: wrap; justify-content: center; width: calc(100vw - 24px); }
+      .sep { display: none; }
+      .gaits { width: 100%; align-items: center; }
+      .seg { flex-wrap: wrap; justify-content: center; }
+      .tempo { width: 120px; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="stage"></canvas>
+  <div class="vignette"></div>
+
+  <header class="top">
+    <div class="brand">
+      <a class="back-link" href="../"><span aria-hidden="true">←</span> Models</a>
+      <div class="eyebrow">procedural anatomy · three.js</div>
+      <h1>Equus</h1>
+      <div class="latin">Equus ferus caballus</div>
+    </div>
+    <div class="top-actions">
+      <button class="ghost" id="orbit-toggle" type="button" aria-pressed="false">Auto-orbit <span>off</span></button>
+    </div>
+  </header>
+
+  <div class="hint" id="hint">drag to orbit · scroll to zoom · click the horse</div>
+  <div class="footer-note">modelled entirely in code · no scanned assets</div>
+
+  <div class="panel" role="toolbar" aria-label="Horse controls">
+    <div class="group gaits">
+      <span class="label">Gait</span>
+      <div class="seg" id="gaits">
+        <button type="button" data-gait="idle" class="active" aria-pressed="true">Idle</button>
+        <button type="button" data-gait="walk" aria-pressed="false">Walk</button>
+        <button type="button" data-gait="trot" aria-pressed="false">Trot</button>
+        <button type="button" data-gait="canter" aria-pressed="false">Canter</button>
+        <button type="button" data-gait="gallop" aria-pressed="false">Gallop</button>
+      </div>
+    </div>
+    <div class="sep"></div>
+    <div class="group tempo">
+      <label for="tempo">Tempo <output id="tempo-out" for="tempo">1.0×</output></label>
+      <input id="tempo" type="range" min="0.5" max="1.5" step="0.01" value="1" />
+    </div>
+    <div class="sep"></div>
+    <div class="group coats">
+      <span class="label">Coat</span>
+      <div class="swatches" id="coats">
+        <button type="button" class="swatch active" data-coat="bay" aria-label="Bay" aria-pressed="true" style="--swatch:#8a4c2b"><span></span></button>
+        <button type="button" class="swatch" data-coat="chestnut" aria-label="Chestnut" aria-pressed="false" style="--swatch:#9b5832"><span></span></button>
+        <button type="button" class="swatch" data-coat="black" aria-label="Black" aria-pressed="false" style="--swatch:#201a18"><span></span></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="loading" id="loading">
+    <div class="loading-inner">
+      <div class="mark">EQUUS</div>
+      <div class="sub">building anatomy</div>
+      <div class="bar"><i></i></div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

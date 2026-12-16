@@ -9,6 +9,7 @@ A catalog of interactive 3D horses built from a shared prompt. [Open the catalog
 ## Models
 
 - [`62solmax`](./62solmax/) is a procedural bay horse with close-up views and animated gaits. The model has 120,011 vertices and 22 bones. It was generated in 30 minutes. [Open 62solmax](https://horses.adelnz.com/62solmax/).
+- [`deepseekv41flash1214max`](./deepseekv41flash1214max/) is a procedural bay horse in a meadow arena with an IK-legged rig, five gaits, three coat options and a pointer-following head. The model has 91,113 vertices. It was generated in 55 minutes. [Open deepseekv41flash1214max](https://horses.adelnz.com/deepseekv41flash1214max/).
 
 ## Development
 

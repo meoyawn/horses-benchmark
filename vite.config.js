@@ -25,6 +25,7 @@ export default defineConfig({
         '4carbonhigh': resolve(import.meta.dirname, '4carbonhigh/index.html'),
         '52mythosmax': resolve(import.meta.dirname, '52mythosmax/index.html'),
         '63astramax': resolve(import.meta.dirname, '63astramax/index.html'),
+        'deepseekv41flash1214max': resolve(import.meta.dirname, 'deepseekv41flash1214max/index.html'),
       },
     },
   },
